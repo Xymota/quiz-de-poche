@@ -69,6 +69,12 @@ legend { font-weight: 750; margin-bottom: .5rem; }
 input { accent-color: var(--lime); }
 input[type="number"] { width: 8rem; }
 .play-top { margin-top: 0; }
+.play-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.fullscreen-button { min-height: 2.75rem; padding: .35rem .65rem; }
+.previous-short { display: none; }
+.in-quiz .top, .in-quiz footer { display: none; }
+.in-quiz main { padding-top: max(.65rem, env(safe-area-inset-top)); }
+#play:fullscreen { max-width: none; width: 100%; height: 100%; overflow: auto; }
 progress { display: block; width: 100%; accent-color: var(--lime); margin-bottom: 1rem; }
 .question-card { background: var(--text); color: #20211b; }
 .theme { margin-bottom: .75rem; color: #445019; font-weight: 800; }
@@ -88,7 +94,7 @@ progress { display: block; width: 100%; accent-color: var(--lime); margin-bottom
 .navigation .button { flex: 1 1 8rem; }
 #summary, #load-status { margin-top: 1rem; }
 #offline-status:not(:empty) { margin-top: .75rem; }
-.saved, #save { margin-top: 1rem; }
+.saved { margin-top: 1rem; }
 #local-import { margin-top: 1rem; }
 #local-import label { display: block; margin-bottom: .35rem; }
 #csv-file { max-width: 100%; }
@@ -100,4 +106,83 @@ footer a { display: inline-block; padding-block: .6rem; color: var(--muted); fon
   .hero { min-height: 14rem; }
   .hero p { max-width: min(19rem, 64%); }
   .deck { right: 9%; }
+}
+
+@media (orientation: landscape) {
+  .in-quiz main {
+    width: 100%;
+    padding: 0;
+  }
+
+  #play, #play:fullscreen {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: clamp(.35rem, 1.6dvh, .9rem);
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    padding: max(.45rem, env(safe-area-inset-top)) max(.65rem, env(safe-area-inset-right))
+      max(.45rem, env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-left));
+    overflow: hidden;
+  }
+
+  .play-top { margin: 0; align-items: center; font-size: .9rem; }
+  #progress { margin: 0; height: .45rem; }
+  .play-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(.55rem, 2vw, 1.4rem);
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+
+  #play .question-card, .play-controls .solution {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  #play .question-card { padding: clamp(.6rem, 3.2dvh, 1.4rem); }
+  #play h1 { font-size: clamp(1.15rem, min(4vw, 7.5dvh), 2.7rem); }
+  #play .theme { margin-bottom: .35rem; font-size: clamp(.85rem, 3.6dvh, 1rem); }
+  #answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+    margin-top: .55rem;
+  }
+
+  #answers li { padding: .3rem .4rem; gap: .4rem; line-height: 1.25; }
+  .letter { flex-basis: 1.35rem; }
+  #clues { margin-block: .5rem 0; line-height: 1.25; }
+  #clues li + li { margin-top: .25rem; }
+  #next-clue { margin-top: .45rem; }
+  #next-clue:disabled { display: none; }
+  .play-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: .35rem;
+    min-height: 0;
+    padding: .2rem;
+  }
+
+  .play-controls .button, #next-clue { min-height: 2.75rem; padding: .35rem .45rem; }
+  .play-controls .reveal, .play-controls .solution { margin: 0; }
+  .play-controls .navigation { display: contents; }
+  .play-controls .solution { grid-area: 1 / 1 / 2 / -1; line-height: 1.3; }
+  .play-controls .reveal { grid-area: 2 / 2; }
+  .play-controls #previous { grid-area: 2 / 1; }
+  .play-controls #next { grid-area: 2 / 3; }
+  .play-controls #save-status { grid-column: 1 / -1; }
+  .previous-full { display: none; }
+  .previous-short { display: inline; }
+  .play-controls .explanation { margin-top: .35rem; padding: .48rem .6rem; line-height: 1.3; }
+  #save-status:empty { display: none; }
+}
+
+@media (orientation: landscape) and (max-height: 350px) {
+  #play .question-card, .play-controls { font-size: .9rem; }
 }

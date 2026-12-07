@@ -168,6 +168,10 @@ function draw(questions, count) {
 }
 
 function show(view, focus) {
+  if (view !== 'play' && document.fullscreenElement === byId('play')) {
+    document.exitFullscreen().catch(() => {});
+  }
+  document.body.classList.toggle('in-quiz', view === 'play');
   for (const id of views) byId(id).hidden = view !== id;
   window.scrollTo(0, 0);
   if (!focus) focus = byId(view).querySelector('h1[tabindex]');
@@ -211,8 +215,32 @@ function renderCard() {
   byId('previous').disabled = index === 0;
   byId('next').textContent = index === deck.length - 1 ? 'Terminer' : 'Suivante';
   setReveal(false);
+  byId('play').querySelector('.question-card').scrollTop = 0;
+  byId('solution').scrollTop = 0;
   window.scrollTo(0, 0);
   byId('question').focus({ preventScroll: true });
+}
+
+function initializeFullscreen() {
+  const play = byId('play');
+  const button = byId('fullscreen');
+  if (!document.fullscreenEnabled || !play.requestFullscreen) return;
+
+  button.hidden = false;
+  document.addEventListener('fullscreenchange', () => {
+    button.textContent = document.fullscreenElement === play ? 'Réduire' : 'Plein écran';
+  });
+  button.onclick = async () => {
+    try {
+      if (document.fullscreenElement === play) {
+        await document.exitFullscreen();
+      } else {
+        await play.requestFullscreen();
+      }
+    } catch {
+      // The focused quiz view also fits the available browser viewport.
+    }
+  };
 }
 
 function updateClueButton() {
@@ -390,6 +418,7 @@ function initialize() {
   for (const button of document.querySelectorAll('[data-home]')) {
     button.onclick = () => show('home', byId('prepare'));
   }
+  initializeFullscreen();
   loadBank();
   enableOffline();
 }

@@ -1,9 +1,10 @@
 const scope = self.registration.scope;
 const cachePrefix = `quiz-de-poche:${scope}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const indexUrl = new URL('index.html', scope).href;
 const assets = new Set(
-  ['index.html', 'style.css', 'app.js', 'questions.csv', 'questions-local.js']
+  ['index.html', 'style.css', 'app.js', 'questions.csv', 'questions-local.js',
+    'manifest.webmanifest', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
     .map((path) => new URL(path, scope).href)
 );
 
